@@ -1,0 +1,10 @@
+# Config personal: contiene tu host SSH. NUNCA subirla.
+config.env
+
+# macOS
+.DS_Store
+
+# Logs y estado en caso de que alguien pruebe dentro del repo
+*.log
+*.err
+sessions/

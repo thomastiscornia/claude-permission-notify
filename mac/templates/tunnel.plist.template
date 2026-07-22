@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Tunel SSH inverso permanente: expone el listener de la Mac como localhost:PORT
+  dentro del VPS.
+
+  Es un tunel PROPIO a proposito: VSCode Remote-SSH IGNORA las directivas
+  RemoteForward de ~/.ssh/config, asi que no se puede depender de su conexion.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>__LABEL__</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/ssh</string>
+        <string>-N</string>
+        <string>-o</string><string>ExitOnForwardFailure=yes</string>
+        <string>-o</string><string>ServerAliveInterval=30</string>
+        <string>-o</string><string>ServerAliveCountMax=3</string>
+        <string>-o</string><string>StrictHostKeyChecking=accept-new</string>
+        <string>-R</string><string>127.0.0.1:__PORT__:127.0.0.1:__PORT__</string>
+        <string>__VPS_SSH_HOST__</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>__HOME__/tunnel.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/tunnel.err</string>
+</dict>
+</plist>
